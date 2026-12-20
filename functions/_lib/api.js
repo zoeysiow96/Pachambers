@@ -242,7 +242,18 @@ async function admin(req,env,u,p,m){
   if(!sa)return E(403,'Forbidden');
   const target=await env.DB.prepare("SELECT id,role FROM users WHERE id=? AND role IN('lawyer','staff')").bind(p[2]).first();
   if(!target)return E(404,'Not found');
-  const b=await body(req);if(typeof b.active!=='boolean')return E(400,'Invalid account status');
+  const b=await body(req);
+  if(b.action==='delete'){
+   const refs=await env.DB.prepare(`SELECT
+    (SELECT COUNT(*) FROM cases WHERE lawyer_id=?) AS cases,
+    (SELECT COUNT(*) FROM updates WHERE author_id=?) AS updates,
+    (SELECT COUNT(*) FROM documents WHERE uploaded_by=?) AS documents`).bind(target.id,target.id,target.id).first();
+   if(refs.cases||refs.updates||refs.documents)return E(409,'Cannot delete a user with assigned cases or authored records. Deactivate the account instead.');
+   await env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(target.id).run();
+   await env.DB.prepare('DELETE FROM users WHERE id=?').bind(target.id).run();
+   await aud(env,u.id,'user_delete',target.id,ip);return J({ok:true});
+  }
+  if(typeof b.active!=='boolean')return E(400,'Invalid account status');
   await env.DB.prepare("UPDATE users SET active=?,account_status=? WHERE id=?").bind(b.active?1:0,b.active?'active':'deactivated',target.id).run();
   if(!b.active)await env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(target.id).run();
   await aud(env,u.id,b.active?'user_activate':'user_deactivate',target.id,ip);return J({ok:true});

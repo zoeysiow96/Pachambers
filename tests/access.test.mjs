@@ -156,6 +156,26 @@ test('9 Documents are private: validated, versioned, not public, type-checked',a
 test('11 Logout destroys the session; idle sessions expire',async()=>{
  const c=await login(F.bLogin,'6.6.6.6','client');assert.equal((await call('GET','/api/me',{cookie:c})).status,200);assert.equal((await call('POST','/api/logout',{cookie:c})).status,200);assert.equal((await call('GET','/api/me',{cookie:c})).status,401);
  const c2=await login(F.bLogin,'6.6.6.6','client');raw.prepare('UPDATE sessions SET last_seen=last_seen-?').run(21*60e3);assert.equal((await call('GET','/api/me',{cookie:c2})).status,401)});
+test('Repeated clients and cases can be created; user deletion is safe and available',async()=>{
+ const admin=await login('admin@firm.test','8.8.8.8');
+ const first=await call('POST','/api/admin/clients',{cookie:admin,body:{name:'Repeat Client'}});
+ const second=await call('POST','/api/admin/clients',{cookie:admin,body:{name:'Repeat Client'}});
+ assert.equal(first.status,201);assert.equal(second.status,201);assert.notEqual(first.json.login_id,second.json.login_id);
+ const caseBody={title:'Repeat Matter',parties:'A v B',type:'Civil Litigation',client_id:first.json.id,lawyer_id:F.l1};
+ const case1=await call('POST','/api/admin/cases',{cookie:admin,body:caseBody});
+ const case2=await call('POST','/api/admin/cases',{cookie:admin,body:{...caseBody,client_id:second.json.id}});
+ assert.equal(case1.status,201);assert.equal(case2.status,201);assert.notEqual(case1.json.ref,case2.json.ref);
+
+ assert.equal((await call('POST',`/api/admin/users/${F.l1}`,{cookie:admin,body:{action:'delete'}})).status,409);
+ const made=await call('POST','/api/admin/users',{cookie:admin,body:{email:'delete-me@firm.test',name:'Delete Me',role:'lawyer',password:PW}});
+ assert.equal(made.status,201);
+ const user=raw.prepare('SELECT login_id FROM users WHERE id=?').get(made.json.id);
+ const session=await login(user.login_id,'7.7.7.7');
+ assert.ok(session);
+ assert.equal((await call('POST',`/api/admin/users/${made.json.id}`,{cookie:admin,body:{action:'delete'}})).status,200);
+ assert.equal(raw.prepare('SELECT id FROM users WHERE id=?').get(made.json.id),undefined);
+ assert.equal((await call('GET','/api/me',{cookie:session})).status,401);
+});
 test('Brute force: 5 failures lock the account even for the right password; no user enumeration',async()=>{
  const bad=e=>call('POST','/api/client/login',{body:{identifier:e,password:'wrong-password-1'},ip:'7.7.7.7'});
  const known=await bad(F.aLogin),unknown=await bad('nobody-user');assert.equal(known.status,401);assert.equal(known.text,unknown.text);
