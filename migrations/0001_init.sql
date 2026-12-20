@@ -1,0 +1,14 @@
+CREATE TABLE users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,name TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN('super_admin','lawyer','staff','client')),password_hash TEXT NOT NULL,client_ref TEXT UNIQUE,active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE cases(id TEXT PRIMARY KEY,ref TEXT UNIQUE NOT NULL,title TEXT NOT NULL,parties TEXT NOT NULL,court TEXT,type TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'Open',client_id TEXT NOT NULL REFERENCES users(id),lawyer_id TEXT REFERENCES users(id),commenced TEXT,latest TEXT,archived INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL);
+CREATE INDEX cases_client ON cases(client_id);CREATE INDEX cases_lawyer ON cases(lawyer_id);
+CREATE TABLE stages(case_id TEXT NOT NULL REFERENCES cases(id),position INTEGER NOT NULL,name TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN('done','current','pending')),PRIMARY KEY(case_id,position));
+CREATE TABLE updates(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),at INTEGER NOT NULL,description TEXT NOT NULL,action_taken TEXT,next_steps TEXT,upcoming_dates TEXT,author_id TEXT NOT NULL REFERENCES users(id));
+CREATE INDEX updates_case ON updates(case_id,at);
+CREATE TABLE documents(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),name TEXT NOT NULL,category TEXT NOT NULL,description TEXT,r2_key TEXT NOT NULL,content_type TEXT NOT NULL,size INTEGER NOT NULL,version INTEGER NOT NULL DEFAULT 1,client_visible INTEGER NOT NULL DEFAULT 1,uploaded_by TEXT NOT NULL REFERENCES users(id),created_at INTEGER NOT NULL);
+CREATE INDEX docs_case ON documents(case_id);
+CREATE TABLE deadlines(id TEXT PRIMARY KEY,case_id TEXT NOT NULL REFERENCES cases(id),title TEXT NOT NULL,date TEXT NOT NULL,confirmed INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE notifications(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),case_id TEXT,message TEXT NOT NULL,at INTEGER NOT NULL,read INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),created INTEGER NOT NULL,last_seen INTEGER NOT NULL);
+CREATE TABLE login_attempts(id INTEGER PRIMARY KEY AUTOINCREMENT,email TEXT,ip TEXT,ok INTEGER,at INTEGER);
+CREATE INDEX la_email ON login_attempts(email,at);CREATE INDEX la_ip ON login_attempts(ip,at);
+CREATE TABLE audit_log(id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER NOT NULL,user_id TEXT,action TEXT NOT NULL,target TEXT,ip TEXT);

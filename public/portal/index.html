@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Client Portal | Palani Aishah &amp; Co</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1d3a;--gold:#7a6330;--accent:#c9b27c;--ink:#23262d;--muted:#5f6570;--line:#e4e1d8;--soft:#f6f5f1;--bg:#fff;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}html,body{margin:0}body{font:300 16px/1.7 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--navy);margin:0 0 12px;line-height:1.2}h1{font-size:34px}h2{font-size:28px}h3{font-size:21px}
+a{color:var(--navy)}header{background:var(--navy);color:#fff}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:14px 22px}
+.logo{font:600 19px "Cormorant Garamond",serif;letter-spacing:.08em;color:#fff;text-decoration:none}.bar a.site{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none;padding:12px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 64px}.card{background:var(--bg);border:1px solid var(--line);padding:22px;margin:0 0 20px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 24px;border-bottom:1px solid var(--line)}nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 14px;min-height:48px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-current=true]{color:var(--navy);border-color:var(--gold)}
+form.login{max-width:420px;margin:48px auto}label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #c9c6bc;background:#fff;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:var(--navy);color:#fff;border:0;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;margin-top:20px}
+.link-button{display:inline-block;background:none;border:0;padding:12px 0;color:var(--navy);font:inherit;text-decoration:underline;cursor:pointer}
+.err{color:#9b1c1c;margin-top:14px;min-height:1.4em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--gold);color:var(--gold)}.badge.t{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:12px 0;border-top:1px solid var(--line)}ul.plain li:first-child{border-top:0}
+ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line)}ol.tl li{position:relative;padding:0 0 18px 14px}ol.tl li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid var(--muted)}
+ol.tl li.done::before{background:var(--gold);border-color:var(--gold)}ol.tl li.current::before{background:var(--navy);border-color:var(--navy)}ol.tl li.pending{color:var(--muted)}
+.note{background:#fbf8ef;border:1px solid var(--accent);padding:12px 16px;margin:0 0 20px;font-size:14px}[hidden]{display:none!important}
+.card,h1,h2,h3,li,p{overflow-wrap:anywhere}.card{min-width:0}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style></head>
+<body>
+<header><div class="bar"><a class="logo" href="../index.html">PALANI AISHAH &amp; CO</a><a class="site" href="../index.html">&larr; Main website</a></div></header>
+<main class="wrap">
+<form class="login card" id="login" novalidate><h1>Client login</h1><p class="meta">Secure access to your matters, updates and documents.</p>
+<label for="em">Client Login ID</label><input id="em" type="text" autocomplete="username" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<div class="err" id="err" role="alert"></div><button class="btn" type="submit">Sign in</button><div><button class="link-button" id="forgotPassword" type="button">Forgot Password</button></div><p class="meta" id="forgotMessage" role="status" hidden>Please contact our office to reset your password.</p></form>
+<form class="login card" id="changePassword" hidden><h1>Set a new password</h1><p class="meta">For your security, replace the temporary password before continuing.</p>
+<label for="currentPassword">Temporary password</label><input id="currentPassword" type="password" autocomplete="current-password" required>
+<label for="newPassword">New password (at least 12 characters)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required>
+<label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required>
+<div class="err" id="passwordError" role="alert"></div><button class="btn" type="submit">Change password</button></form>
+<section id="app" hidden><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 id="hi"></h1><span class="meta" id="ref"></span></div>
+<div class="note" id="notes" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Portal"></nav><div id="view"></div>
+<button class="btn" id="out" type="button" style="background:none;color:var(--navy);border:1px solid var(--navy)">Log out</button></section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=null,tab='dashboard',idle,pendingUser=null;
+function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){if(k==='text')e.textContent=a[k];else if(k==='on')e.addEventListener(a.on[0],a.on[1]);else if(k!=='on')e.setAttribute(k,a[k])}for(var i=2;i<arguments.length;i++)add(e,arguments[i]);return e}
+function add(e,c){if(c==null)return;if(Array.isArray(c))c.forEach(function(x){add(e,x)});else e.appendChild(typeof c==='string'?document.createTextNode(c):c)}
+function api(path,o){o=o||{};o.headers={'X-Requested-With':'portal','Content-Type':'application/json'};o.credentials='same-origin';return fetch('/api/'+path,o).then(function(r){if(r.status===401&&path!=='client/login'){show(false);throw new Error('expired')}return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+function dt(ms){return new Date(ms).toLocaleString('en-MY',{dateStyle:'medium',timeStyle:'short'})}function dd(s){return new Date(s+'T00:00:00').toLocaleDateString('en-MY',{dateStyle:'long'})}
+function show(on){$('login').hidden=on;$('changePassword').hidden=true;$('app').hidden=!on;clearTimeout(idle);if(on)idle=setTimeout(function(){out()},20*60e3)}
+function begin(user){if(!user||user.role!=='client'){api('logout',{method:'POST'}).catch(function(){}).then(function(){show(false);$('err').textContent='This is the client portal. Sign in with a client account.'});return}if(user.must_change_password){pendingUser=user;$('login').hidden=true;$('changePassword').hidden=false;return}load()}
+function out(){api('logout',{method:'POST'}).catch(function(){}).then(function(){D=null;pendingUser=null;$('pw').value='';show(false)})}
+$('out').addEventListener('click',out);
+$('forgotPassword').addEventListener('click',function(){$('forgotMessage').hidden=false});
+$('login').addEventListener('submit',function(e){e.preventDefault();$('err').textContent='';api('client/login',{method:'POST',body:JSON.stringify({identifier:$('em').value,password:$('pw').value})}).then(function(r){begin(r.user)}).catch(function(x){$('err').textContent=x.message})});
+$('changePassword').addEventListener('submit',function(e){e.preventDefault();$('passwordError').textContent='';if($('newPassword').value!==$('confirmPassword').value){$('passwordError').textContent='The new passwords do not match.';return}api('password',{method:'POST',body:JSON.stringify({current_password:$('currentPassword').value,new_password:$('newPassword').value})}).then(function(){pendingUser.must_change_password=false;$('changePassword').reset();$('changePassword').hidden=true;load()}).catch(function(x){$('passwordError').textContent=x.message})});
+function load(){return api('dashboard').then(function(d){D=d;$('hi').textContent='Welcome, '+d.user.name;$('ref').textContent=d.user.client_ref?'Client reference '+d.user.client_ref:'';
+ var n=$('notes');n.hidden=!d.notifications.length;n.textContent=d.notifications.map(function(x){return x.message}).join(' \u00b7 ');show(true);nav();view()}).catch(function(){})}
+var TABS=[['dashboard','Dashboard'],['profile','My Profile'],['cases','My Cases'],['documents','Documents'],['updates','Case Updates'],['calendar','Court Dates'],['notifications','Notifications'],['password','Change Password']];
+function nav(){var t=$('tabs');t.textContent='';TABS.forEach(function(x){t.appendChild(h('button',{type:'button','aria-current':String(tab===x[0]||(tab==='case'&&x[0]==='cases')),text:x[1],on:['click',function(){tab=x[0];nav();view()}]}))})}
+function badge(c){return h('span',{'class':'badge'+(c?'':' t'),text:c?'Confirmed':'Tentative'})}
+function caseCard(c){return h('div',{'class':'card'},h('h3',{text:c.title}),h('p',{'class':'meta',text:c.ref+' \u00b7 '+c.type+(c.court?' \u00b7 '+c.court:'')}),h('p',{text:c.parties}),h('p',null,h('span',{'class':'badge',text:c.status}),' ',c.archived?h('span',{'class':'meta',text:'Archived'}):null),c.latest?h('p',{'class':'meta',text:'Latest: '+c.latest}):null,h('button',{'class':'btn',type:'button',text:'View case',on:['click',function(){openCase(c.id)}]}))}
+function docLi(d){return h('li',null,h('strong',{text:d.name}),' ',h('span',{'class':'meta',text:'v'+d.version+' \u00b7 '+d.category+' \u00b7 '+d.case_ref+' \u00b7 '+dt(d.created_at)}),d.description?h('div',{'class':'meta',text:d.description}):null,h('div',null,h('a',{href:'/api/documents/'+d.id,target:'_blank',rel:'noopener',text:'View'}),' \u00b7 ',h('a',{href:'/api/documents/'+d.id+'?download=1',text:'Download'})))}
+function updLi(u){return h('li',null,h('strong',{text:dt(u.at)+' \u00b7 '+(u.case_ref||'')}),h('p',{text:u.description}),u.action_taken?h('div',{'class':'meta',text:'Action taken: '+u.action_taken}):null,u.next_steps?h('div',{'class':'meta',text:'Next steps: '+u.next_steps}):null,u.upcoming_dates?h('div',{'class':'meta',text:'Dates: '+u.upcoming_dates}):null)}
+function dlLi(k){return h('li',null,h('strong',{text:dd(k.date)}),' ',badge(k.confirmed),h('div',{text:k.title+(k.case_ref?' \u00b7 '+k.case_ref:'')}))}
+function list(items,fn,empty){return items.length?h('ul',{'class':'plain'},items.map(fn)):h('p',{'class':'meta',text:empty})}
+function profileView(v){api('profile').then(function(r){var p=r.profile;v.textContent='';var card=h('div',{'class':'card'},h('h2',{text:'My Profile'}));[['Client name',p.name],['Client ID',p.client_ref],['Login ID',p.login_id],['Client type',p.client_type],['Contact number',p.phone],['NRIC / company registration number',p.registration_no],['Contact person',p.contact_person],['Correspondence address',p.correspondence_address],['Contact email',p.contact_email]].forEach(function(x){card.appendChild(h('p',null,h('strong',{text:x[0]+': '}),x[1]||'—'))});v.appendChild(card)}).catch(function(e){v.textContent=e.message})}
+function passwordView(v){var form=h('form',{'class':'card'});form.append(h('h2',{text:'Change password'}),h('p',{'class':'meta',text:'Choose a new password with at least 12 characters.'}));[['portalCurrentPassword','Current password','current-password'],['portalNewPassword','New password','new-password'],['portalConfirmPassword','Confirm new password','new-password']].forEach(function(x){form.append(h('label',{for:x[0],text:x[1]}),h('input',{id:x[0],type:'password',autocomplete:x[2],minlength:'12',required:'required'}))});var msg=h('div',{'class':'err','role':'alert'});form.append(msg,h('button',{'class':'btn',type:'submit',text:'Change password'}));form.addEventListener('submit',function(e){e.preventDefault();msg.textContent='';if($('portalNewPassword').value!==$('portalConfirmPassword').value){msg.textContent='The new passwords do not match.';return}api('password',{method:'POST',body:JSON.stringify({current_password:$('portalCurrentPassword').value,new_password:$('portalNewPassword').value})}).then(function(){form.reset();msg.className='meta';msg.textContent='Your password has been changed.'}).catch(function(x){msg.textContent=x.message})});v.appendChild(form)}
+function openCase(id){api('cases/'+id).then(function(r){tab='case';nav();var v=$('view'),c=r.case;v.textContent='';v.appendChild(h('button',{'class':'btn',type:'button',style:'margin:0 0 20px',text:'\u2190 My cases',on:['click',function(){tab='cases';nav();view()}]}));
+ v.appendChild(h('div',{'class':'card'},h('h2',{text:c.title}),h('p',{'class':'meta',text:c.ref+' \u00b7 '+c.type}),h('p',{text:c.parties}),h('p',{'class':'meta',text:[c.court,c.lawyer&&'Lawyer: '+c.lawyer,c.commenced&&'Commenced '+dd(c.commenced)].filter(Boolean).join(' \u00b7 ')}),h('p',null,h('span',{'class':'badge',text:c.status}))));
+ v.appendChild(h('div',{'class':'card'},h('h3',{text:'Progress'}),h('ol',{'class':'tl'},r.stages.map(function(s){return h('li',{'class':s.state,text:s.name+(s.state==='current'?' (current)':'')})}))));
+ v.appendChild(h('div',{'class':'grid'},h('div',{'class':'card'},h('h3',{text:'Dates'}),list(r.deadlines,dlLi,'No dates set.')),h('div',{'class':'card'},h('h3',{text:'Documents'}),list(r.documents,docLi,'No documents.'))));
+ v.appendChild(h('div',{'class':'card'},h('h3',{text:'Updates'}),list(r.updates,updLi,'No updates yet.')))}).catch(function(x){$('view').textContent=x.message})}
+function view(){var v=$('view');v.textContent='';if(!D)return;
+ if(tab==='dashboard'){var on=D.cases.filter(function(c){return c.status!=='Concluded'&&!c.archived}),dn=D.cases.filter(function(c){return c.status==='Concluded'||c.archived});
+  v.appendChild(h('div',{'class':'grid'},h('div',{'class':'card'},h('h3',{text:'Ongoing matters'}),list(on,function(c){return h('li',null,h('a',{href:'#',text:c.title+' ('+c.ref+')',on:['click',function(e){e.preventDefault();openCase(c.id)}]}))},'None.')),h('div',{'class':'card'},h('h3',{text:'Completed matters'}),list(dn,function(c){return h('li',{text:c.title+' ('+c.ref+')'})},'None.'))));
+  v.appendChild(h('div',{'class':'grid'},h('div',{'class':'card'},h('h3',{text:'Latest updates'}),list(D.updates.slice(0,3),updLi,'No updates yet.')),h('div',{'class':'card'},h('h3',{text:'Upcoming dates'}),list(D.deadlines.slice(0,5),dlLi,'No upcoming dates.'))));
+  v.appendChild(h('div',{'class':'card'},h('h3',{text:'Recent documents'}),list(D.documents.slice(0,5),docLi,'No documents.')))}
+ else if(tab==='cases')v.appendChild(D.cases.length?h('div',{'class':'grid'},D.cases.map(caseCard)):h('p',{'class':'meta',text:'No cases yet.'}));
+ else if(tab==='documents')v.appendChild(h('div',{'class':'card'},list(D.documents,docLi,'No documents.')));
+ else if(tab==='updates')v.appendChild(h('div',{'class':'card'},list(D.updates,updLi,'No updates yet.')));
+ else if(tab==='calendar')v.appendChild(h('div',{'class':'card'},h('p',{'class':'meta',text:'Confirmed dates are fixed by the court. Tentative dates may change.'}),list(D.deadlines,dlLi,'No upcoming dates.')));
+ else if(tab==='profile')profileView(v);
+ else if(tab==='password')passwordView(v);
+ else if(tab==='notifications')v.appendChild(h('div',{'class':'card'},h('h2',{text:'Notifications'}),list(D.notifications,function(n){return h('li',{text:n.message})},'You have no new notifications.'),D.notifications.length?h('button',{'class':'btn',type:'button',text:'Mark all as read',on:['click',function(){api('notifications/read',{method:'POST'}).then(load).catch(function(x){v.appendChild(h('p',{'class':'err',text:x.message}))})}]}):null))}
+['click','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){if(D)show(true)},{passive:true})});
+api('me').then(function(r){begin(r.user)}).catch(function(){show(false)});
+})();
+</script></body></html>
